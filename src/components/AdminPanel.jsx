@@ -9,14 +9,12 @@ export default function AdminPanel({
   onDeleteProduct,
   onChangeOrderStatus
 }) {
-  // Parol holati
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => sessionStorage.getItem('atelier_admin') === 'true'
   );
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState(false);
 
-  // Admin panel holatlari
   const [activeTab, setActiveTab] = useState('products');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
@@ -38,18 +36,63 @@ export default function AdminPanel({
     setPassword('');
   };
 
-  // Agar parol kiritilmagan bo'lsa, Login oynasini ko'rsatish
+  // PAROL OYNASI (O'rtada va chiroyli dizaynda)
   if (!isAuthenticated) {
     return (
-      <div className="admin-login-wrapper">
-        <form className="admin-login-card" onSubmit={handleLogin}>
-          <span className="admin-badge">ATELIER ADMIN</span>
-          <h2>Boshqaruvga kirish</h2>
-          <p>Davom etish uchun admin parolini kiriting</p>
+      <div style={{
+        minHeight: '72vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '40px 20px',
+        backgroundColor: '#f7f5f0'
+      }}>
+        <form
+          onSubmit={handleLogin}
+          style={{
+            background: '#ffffff',
+            border: '1px solid #e6e1d8',
+            borderRadius: '24px',
+            padding: '44px 36px',
+            width: '100%',
+            maxWidth: '410px',
+            textAlign: 'center',
+            boxShadow: '0 20px 50px rgba(28, 27, 24, 0.07)'
+          }}
+        >
+          <span style={{
+            display: 'inline-block',
+            fontSize: '11px',
+            letterSpacing: '2.5px',
+            fontWeight: '600',
+            color: '#8c857b',
+            background: '#f5f2ec',
+            padding: '6px 14px',
+            borderRadius: '999px',
+            marginBottom: '16px'
+          }}>
+            ATELIER ADMIN
+          </span>
+
+          <h2 style={{
+            margin: '0 0 8px',
+            fontSize: '26px',
+            fontWeight: '600',
+            color: '#1c1b18'
+          }}>
+            Boshqaruvga kirish
+          </h2>
+
+          <p style={{
+            margin: '0 0 26px',
+            fontSize: '14px',
+            color: '#6e6a63'
+          }}>
+            Davom etish uchun admin parolini kiriting
+          </p>
 
           <input
             type="password"
-            className="admin-pass-input"
             placeholder="Parolni kiriting..."
             value={password}
             onChange={(e) => {
@@ -57,15 +100,47 @@ export default function AdminPanel({
               setLoginError(false);
             }}
             autoFocus
+            style={{
+              width: '100%',
+              padding: '14px 16px',
+              borderRadius: '14px',
+              border: '1px solid #dcd6cb',
+              background: '#faf9f6',
+              fontSize: '15px',
+              outline: 'none',
+              marginBottom: '14px',
+              boxSizing: 'border-box'
+            }}
           />
 
           {loginError && (
-            <div className="admin-login-error">
+            <div style={{
+              color: '#c92a2a',
+              background: '#fff5f5',
+              border: '1px solid #ffc9c9',
+              padding: '10px',
+              borderRadius: '10px',
+              fontSize: '13px',
+              marginBottom: '14px'
+            }}>
               Parol noto‘g‘ri! Qaytadan urinib ko‘ring.
             </div>
           )}
 
-          <button type="submit" className="btn-primary admin-login-btn">
+          <button
+            type="submit"
+            style={{
+              width: '100%',
+              padding: '14px',
+              borderRadius: '14px',
+              background: '#1c1b18',
+              color: '#ffffff',
+              border: 'none',
+              fontSize: '15px',
+              fontWeight: '600',
+              cursor: 'pointer'
+            }}
+          >
             Kirish
           </button>
         </form>
@@ -76,16 +151,35 @@ export default function AdminPanel({
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
 
   return (
-    <main className="admin-section container">
+    <main className="admin-section container" style={{ paddingTop: '30px', paddingBottom: '50px' }}>
       {/* Yuqori sarlavha qismi */}
-      <div className="admin-header premium-header">
+      <div className="admin-header" style={{
+        background: '#ffffff',
+        padding: '24px 28px',
+        borderRadius: '20px',
+        border: '1px solid #eae5dc',
+        boxShadow: '0 6px 20px rgba(0, 0, 0, 0.03)',
+        marginBottom: '24px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '16px'
+      }}>
         <div>
-          <span className="admin-subtitle">ATELIER BOSHQARUV TIZIMI</span>
-          <h1 className="section-title">Boshqaruv Paneli</h1>
-          <p className="muted-text">Mahsulotlar va mijozlar buyurtmalarini boshqarish</p>
+          <span style={{
+            fontSize: '11px',
+            letterSpacing: '2px',
+            color: '#8c857b',
+            fontWeight: '600'
+          }}>
+            ATELIER BOSHQARUV TIZIMI
+          </span>
+          <h1 className="section-title" style={{ margin: '4px 0' }}>Boshqaruv Paneli</h1>
+          <p className="muted-text" style={{ margin: 0 }}>Mahsulotlar va mijozlar buyurtmalarini boshqarish</p>
         </div>
 
-        <div className="admin-header-actions">
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           <button
             className="btn-primary"
             onClick={() => {
@@ -95,39 +189,66 @@ export default function AdminPanel({
           >
             + Yangi mahsulot qo'shish
           </button>
-          <button className="btn-logout" onClick={handleLogout}>
+          <button
+            onClick={handleLogout}
+            style={{
+              background: '#f5f2ec',
+              color: '#1c1b18',
+              border: '1px solid #e0dad0',
+              padding: '12px 18px',
+              borderRadius: '999px',
+              fontWeight: '500',
+              cursor: 'pointer'
+            }}
+          >
             Chiqish
           </button>
         </div>
       </div>
 
       {/* Statistika kartochkalari */}
-      <div className="stats-grid">
-        <div className="stat-card revenue-card">
-          <div className="stat-top">
-            <span className="stat-label">Jami tushum</span>
-            <span className="stat-icon">💰</span>
+      <div className="stats-grid" style={{ marginBottom: '26px' }}>
+        <div className="stat-card" style={{
+          background: 'linear-gradient(135deg, #1c1b18 0%, #33302a 100%)',
+          color: '#ffffff',
+          borderRadius: '20px',
+          padding: '22px 24px',
+          border: 'none'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+            <span style={{ color: '#cfc9be', fontSize: '14px' }}>Jami tushum</span>
+            <span>💰</span>
           </div>
-          <strong className="stat-value">{formatPrice(totalRevenue)}</strong>
-          <span className="stat-hint">Barcha buyurtmalar bo‘yicha</span>
+          <strong style={{ fontSize: '26px', display: 'block' }}>{formatPrice(totalRevenue)}</strong>
+          <small style={{ color: '#a8a296', marginTop: '6px', display: 'block' }}>Barcha buyurtmalar bo‘yicha</small>
         </div>
 
-        <div className="stat-card">
-          <div className="stat-top">
+        <div className="stat-card" style={{
+          background: '#ffffff',
+          border: '1px solid #eae5dc',
+          borderRadius: '20px',
+          padding: '22px 24px'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
             <span className="stat-label">Buyurtmalar soni</span>
-            <span className="stat-icon">🛍️</span>
+            <span>🛍️</span>
           </div>
           <strong className="stat-value">{orders.length} ta</strong>
-          <span className="stat-hint">Faol va yakunlangan</span>
+          <small style={{ color: '#8c857b', marginTop: '6px', display: 'block' }}>Faol va yakunlangan</small>
         </div>
 
-        <div className="stat-card">
-          <div className="stat-top">
+        <div className="stat-card" style={{
+          background: '#ffffff',
+          border: '1px solid #eae5dc',
+          borderRadius: '20px',
+          padding: '22px 24px'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
             <span className="stat-label">Mahsulotlar soni</span>
-            <span className="stat-icon">🧥</span>
+            <span>🧥</span>
           </div>
           <strong className="stat-value">{products.length} ta</strong>
-          <span className="stat-hint">Katalogdagi jami kiyimlar</span>
+          <small style={{ color: '#8c857b', marginTop: '6px', display: 'block' }}>Katalogdagi jami kiyimlar</small>
         </div>
       </div>
 
@@ -149,7 +270,13 @@ export default function AdminPanel({
 
       {/* Jadval qismi */}
       {activeTab === 'products' ? (
-        <div className="table-wrapper premium-table-wrap">
+        <div className="table-wrapper" style={{
+          background: '#ffffff',
+          border: '1px solid #eae5dc',
+          borderRadius: '20px',
+          padding: '8px',
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.03)'
+        }}>
           <table className="data-table">
             <thead>
               <tr>
@@ -164,29 +291,42 @@ export default function AdminPanel({
             <tbody>
               {products.map((p) => (
                 <tr key={p.id}>
+                  <td><img src={p.image} className="table-thumb" alt={p.name} /></td>
+                  <td><strong>{p.name}</strong></td>
                   <td>
-                    <img src={p.image} className="table-thumb" alt={p.name} />
+                    <span style={{
+                      background: '#f4f1ea',
+                      color: '#4a463f',
+                      padding: '5px 12px',
+                      borderRadius: '999px',
+                      fontSize: '13px',
+                      fontWeight: '500'
+                    }}>
+                      {p.category}
+                    </span>
                   </td>
                   <td>
-                    <strong>{p.name}</strong>
-                  </td>
-                  <td>
-                    <span className="category-pill">{p.category}</span>
-                  </td>
-                  <td>
-                    <div className="size-badges">
+                    <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
                       {p.sizes.map((s) => (
-                        <span key={s} className="size-tag">{s}</span>
+                        <span key={s} style={{
+                          background: '#faf8f5',
+                          border: '1px solid #e2ddd3',
+                          padding: '3px 8px',
+                          borderRadius: '6px',
+                          fontSize: '12px',
+                          fontWeight: '600'
+                        }}>
+                          {s}
+                        </span>
                       ))}
                     </div>
                   </td>
-                  <td>
-                    <strong className="price-text">{formatPrice(p.price)}</strong>
-                  </td>
+                  <td><strong>{formatPrice(p.price)}</strong></td>
                   <td>
                     <div className="action-btns">
                       <button
-                        className="btn-sm btn-edit"
+                        className="btn-sm"
+                        style={{ background: '#f5f2ec', border: '1px solid #dfd9ce' }}
                         onClick={() => {
                           setEditingProduct(p);
                           setModalOpen(true);
@@ -208,7 +348,13 @@ export default function AdminPanel({
           </table>
         </div>
       ) : (
-        <div className="table-wrapper premium-table-wrap">
+        <div className="table-wrapper" style={{
+          background: '#ffffff',
+          border: '1px solid #eae5dc',
+          borderRadius: '20px',
+          padding: '8px',
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.03)'
+        }}>
           <table className="data-table">
             <thead>
               <tr>
@@ -224,29 +370,23 @@ export default function AdminPanel({
               {orders.map((o) => (
                 <tr key={o.id}>
                   <td>
-                    <strong>{o.id}</strong>
-                    <br />
-                    <small style={{ color: '#7a756d' }}>{o.date}</small>
+                    <strong>{o.id}</strong><br />
+                    <small style={{ color: '#666' }}>{o.date}</small>
                   </td>
                   <td>
-                    <strong>{o.customerName}</strong>
-                    <br />
-                    <small style={{ color: '#7a756d' }}>{o.phone}</small>
+                    <strong>{o.customerName}</strong><br />
+                    <small style={{ color: '#666' }}>{o.phone}</small>
                   </td>
                   <td>{o.address}</td>
                   <td>
                     {o.items.map((i, idx) => (
-                      <div key={idx} className="order-item-line">
-                        {i.name} <span>({i.size})</span> × {i.qty}
-                      </div>
+                      <div key={idx}>{i.name} ({i.size}) x{i.qty}</div>
                     ))}
                   </td>
-                  <td>
-                    <strong className="price-text">{formatPrice(o.total)}</strong>
-                  </td>
+                  <td><strong>{formatPrice(o.total)}</strong></td>
                   <td>
                     <select
-                      className={`select-input status-${o.status}`}
+                      className="select-input"
                       value={o.status}
                       onChange={(e) => onChangeOrderStatus(o.id, e.target.value)}
                     >
