@@ -117,11 +117,15 @@ export default function Navbar({
             ))}
           </div>
 
-          {/* DARK MODE TUGMASI */}
           <button
             type="button"
             className="circle-icon-btn theme-toggle-btn"
-            onClick={() => setDarkMode(!darkMode)}
+            onClick={() => {
+              const nextMode = !darkMode;
+              setDarkMode(nextMode);
+              document.body.style.backgroundColor = nextMode ? '#121110' : '#f7f5f0';
+              document.body.style.color = nextMode ? '#f3efe8' : '#1c1b18';
+            }}
             title={darkMode ? t.lightTitle : t.darkTitle}
           >
             {darkMode ? '☀️' : '🌙'}
