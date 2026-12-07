@@ -55,7 +55,7 @@ export default function Navbar({
   onOpenCart,
   lang = 'uz',
   setLang,
-  darkMode,
+  darkMode = false,
   setDarkMode
 }) {
   const categories = ['Barchasi', 'Erkaklar', 'Ayollar', 'Aksessuarlar'];
@@ -66,6 +66,11 @@ export default function Navbar({
   ];
 
   const t = NAV_LABELS[lang] || NAV_LABELS.uz;
+
+  const toggleTheme = () => {
+    const next = !darkMode;
+    if (setDarkMode) setDarkMode(next);
+  };
 
   return (
     <header className="navbar">
@@ -103,30 +108,75 @@ export default function Navbar({
         </nav>
 
         <div className="nav-actions">
-          {/* TIL TANLASH (UZ / RU / EN) */}
-          <div className="lang-switcher">
-            {languages.map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                className={`lang-btn ${lang === item.code ? 'active' : ''}`}
-                onClick={() => setLang(item.code)}
-              >
-                {item.label}
-              </button>
-            ))}
+          {/* CHIROYLI TIL TANLASH (UZ / RU / EN) */}
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              background: darkMode ? '#24221f' : '#f1ede4',
+              border: darkMode ? '1px solid #38342f' : '1px solid #e2dcd0',
+              borderRadius: '999px',
+              padding: '3px',
+              gap: '2px'
+            }}
+          >
+            {languages.map((item) => {
+              const isActive = lang === item.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => setLang && setLang(item.code)}
+                  style={{
+                    border: 'none',
+                    background: isActive
+                      ? darkMode
+                        ? '#f5f1ea'
+                        : '#1c1b18'
+                      : 'transparent',
+                    color: isActive
+                      ? darkMode
+                        ? '#121110'
+                        : '#ffffff'
+                      : darkMode
+                      ? '#b8b0a4'
+                      : '#5c574f',
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    letterSpacing: '0.5px',
+                    padding: '5px 10px',
+                    borderRadius: '999px',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    boxShadow: isActive ? '0 2px 6px rgba(0,0,0,0.12)' : 'none'
+                  }}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
+          {/* CHIROYLI DARK / LIGHT MODE TUGMASI */}
           <button
             type="button"
-            className="circle-icon-btn theme-toggle-btn"
-            onClick={() => {
-              const nextMode = !darkMode;
-              setDarkMode(nextMode);
-              document.body.style.backgroundColor = nextMode ? '#121110' : '#f7f5f0';
-              document.body.style.color = nextMode ? '#f3efe8' : '#1c1b18';
-            }}
+            onClick={toggleTheme}
             title={darkMode ? t.lightTitle : t.darkTitle}
+            style={{
+              width: '36px',
+              height: '36px',
+              borderRadius: '50%',
+              border: darkMode ? '1px solid #38342f' : '1px solid #e2dcd0',
+              background: darkMode ? '#24221f' : '#ffffff',
+              color: darkMode ? '#ffd43b' : '#1c1b18',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '15px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
+            }}
           >
             {darkMode ? '☀️' : '🌙'}
           </button>
